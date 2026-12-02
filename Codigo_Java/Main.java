@@ -191,8 +191,49 @@ public class Main {
         } catch (IllegalArgumentException e) {
             System.out.println("OK, animal inexistente: " + e.getMessage());
         }
-        ong.removerAdotante("12345678900");
-        System.out.println("Adotantes após remover: " + ong.getAdotantes().size());
+        try {
+            ong.removerAdotante("12345678900");
+        } catch (IllegalStateException e) {
+            System.out.println("OK, adotante com histórico não é removido: " + e.getMessage());
+        }
+
+        // 5.2 TESTES DOS CRITÉRIOS DE ADOÇÃO
+        System.out.println("\nTESTE CRITÉRIOS DE ADOÇÃO");
+        Gato gato3 = new Gato(4, "Bolota", "Gato", 0, "Macho", new ArrayList<Vacina>(), "Dorminhoco");
+        Cachorro cachorro2 = new Cachorro(5, "Pipoca", "Cachorro", 2, "Fêmea", new ArrayList<Vacina>());
+        ong.adicionarAnimal(gato3);
+        ong.adicionarAnimal(cachorro2);
+
+        Adotante adotante2 = new Adotante("Pedro Lima", 30, "98765432100",
+            3000.00, "Rua Goiás, 50", "pedro@email.com", "62977776666");
+        ong.adicionarAdotante(adotante2);
+
+        System.out.println("Animais disponíveis: " + ong.listarAnimaisDisponiveis().size());
+        Adocao adocao2 = ong.registrarAdocao(4, "98765432100", "02/12/2026");
+        System.out.println("Pedido " + adocao2.getCodigo() + " registrado para " + gato3.getNome()
+            + " -> " + ong.disponibilidade(gato3));
+        System.out.println("Animais disponíveis: " + ong.listarAnimaisDisponiveis().size());
+
+        try {
+            ong.registrarAdocao(5, "98765432100", "02/12/2026");
+        } catch (IllegalStateException e) {
+            System.out.println("OK, limite de pedidos em andamento: " + e.getMessage());
+        }
+        try {
+            new Adotante("Menor", 16, "11122233344", 0, "Rua A", "menor@email.com", "62900000000");
+        } catch (IllegalArgumentException e) {
+            System.out.println("OK, menor de idade bloqueado: " + e.getMessage());
+        }
+        try {
+            ong.adicionarAdotante(new Adotante("Cópia", 20, "98765432100", 0, "Rua B", "c@email.com", "1"));
+        } catch (IllegalArgumentException e) {
+            System.out.println("OK, CPF repetido bloqueado: " + e.getMessage());
+        }
+
+        ong.cancelarAdocao(adocao2.getCodigo());
+        System.out.println("Pedido cancelado -> " + gato3.getNome() + ": " + ong.disponibilidade(gato3));
+        ong.registrarAdocao(5, "98765432100", "02/12/2026");
+        System.out.println("Novo pedido aceito para " + cachorro2.getNome() + ": " + ong.disponibilidade(cachorro2));
 
         // 6. EXIBIÇÃO FINAL DAS FICHAS
 
