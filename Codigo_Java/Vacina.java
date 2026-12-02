@@ -2,6 +2,7 @@ public class Vacina {
     private String nome;
     private String fabricante;
     private String lote;
+    private String dataAplicacao; // opcional, no formato aaaa-mm-dd
 
     public Vacina(String nome, String fabricante, String lote) {
         setNome(nome);
@@ -42,9 +43,24 @@ public class Vacina {
         this.lote = lote;
     }
 
+    public String getDataAplicacao() {
+        return dataAplicacao;
+    }
+
+    public void setDataAplicacao(String dataAplicacao) {
+        if (dataAplicacao == null || dataAplicacao.trim().isEmpty()) {
+            this.dataAplicacao = null;
+        } else {
+            this.dataAplicacao = dataAplicacao.trim();
+        }
+    }
+
     public void descricao(){
         System.out.println("Nome: " + nome);
         System.out.println("Fabricante: " + fabricante);
         System.out.println("Lote: " + lote);
+        if (dataAplicacao != null) {
+            System.out.println("Data de aplicação: " + dataAplicacao);
+        }
     }
 }
