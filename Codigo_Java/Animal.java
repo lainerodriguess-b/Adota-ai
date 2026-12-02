@@ -16,6 +16,10 @@ public abstract class Animal {
     // Indica se o animal já foi adotado.
     private boolean adotado;
 
+    // Informações opcionais usadas pelo site (podem ficar vazias).
+    private String fotoUrl;
+    private String descricao;
+
     // Construtor: inicializa os atributos do animal ao criar um objeto.
     public Animal(int codigo,String nome, String especie, int idade, String sexo, ArrayList<Vacina> carteiraVacinas) {
         setCodigo(codigo);
@@ -85,10 +89,13 @@ public abstract class Animal {
         return sexo;
     }
 
-    // Altera o sexo do animal (Macho ou Fêmea).
+    // Altera o sexo do animal (Macho ou Fêmea), os mesmos valores aceitos pelo banco.
     public void setSexo(String sexo) {
         if (sexo == null || sexo.trim().isEmpty()) {
             throw new IllegalArgumentException("O sexo do animal não pode ser nulo ou vazio.");
+        }
+        if (!sexo.equals("Macho") && !sexo.equals("Fêmea")) {
+            throw new IllegalArgumentException("O sexo do animal deve ser Macho ou Fêmea.");
         }
         this.sexo = sexo;
     }
@@ -98,9 +105,47 @@ public abstract class Animal {
         return carteiraVacinas;
     }
 
-    // Altera a lista de vacinas do animal.
+    // Altera a lista de vacinas do animal (null vira uma carteira vazia).
     public void setCarteiraVacinas(ArrayList<Vacina> carteiraVacinas) {
+        if (carteiraVacinas == null) {
+            carteiraVacinas = new ArrayList<Vacina>();
+        }
         this.carteiraVacinas = carteiraVacinas;
+    }
+
+    // Retorna o endereço (URL) da foto do animal.
+    public String getFotoUrl() {
+        return fotoUrl;
+    }
+
+    // Altera a foto do animal. Aceita vazio, um link da internet (http/https)
+    // ou uma foto enviada do computador, que fica salva na pasta fotos/ do site.
+    public void setFotoUrl(String fotoUrl) {
+        if (fotoUrl == null || fotoUrl.trim().isEmpty()) {
+            this.fotoUrl = null;
+            return;
+        }
+        if (!fotoUrl.startsWith("http://") && !fotoUrl.startsWith("https://") && !fotoUrl.startsWith("fotos/")) {
+            throw new IllegalArgumentException("A foto deve ser um link (http:// ou https://) ou uma imagem enviada.");
+        }
+        this.fotoUrl = fotoUrl.trim();
+    }
+
+    // Retorna a descrição do animal.
+    public String getDescricao() {
+        return descricao;
+    }
+
+    // Altera a descrição do animal (no máximo 500 caracteres, igual ao banco).
+    public void setDescricao(String descricao) {
+        if (descricao == null || descricao.trim().isEmpty()) {
+            this.descricao = null;
+            return;
+        }
+        if (descricao.length() > 500) {
+            throw new IllegalArgumentException("A descrição pode ter no máximo 500 caracteres.");
+        }
+        this.descricao = descricao.trim();
     }
 
     // Adiciona uma vacina à lista de vacinas do animal.
