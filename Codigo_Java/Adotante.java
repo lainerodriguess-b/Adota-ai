@@ -1,6 +1,8 @@
 // Classe que representa uma pessoa interessada em adotar um animal.
 public class Adotante {
 
+    // Código do adotante no banco de dados (0 enquanto ainda não foi salvo).
+    private int codigo;
     private String nome;
     private int idade;
     private String cpf;
@@ -18,6 +20,17 @@ public class Adotante {
         setEndereco(endereco);
         setEmail(email);
         setTelefone(telefone);
+    }
+
+    public int getCodigo() {
+        return codigo;
+    }
+
+    public void setCodigo(int codigo) {
+        if (codigo < 0) {
+            throw new IllegalArgumentException("O código do adotante não pode ser negativo.");
+        }
+        this.codigo = codigo;
     }
 
     public String getNome() {
