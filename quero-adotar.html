@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -8,6 +7,7 @@
 
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
 
 <body>
@@ -34,58 +34,74 @@
 
         <p>Preencha o formulário abaixo para iniciar o processo de adoção. Nossa equipe entrará em contato!</p>
 
-        <form class="adopt-form" data-demo-form>
+        <form class="adopt-form" id="form-adocao">
+
+            <label class="campo-animal">
+                Qual animal deseja adotar?
+                <select name="animal" id="animal-desejado" required>
+                    <option value="">Carregando animais...</option>
+                </select>
+            </label>
 
             <label>
                 Nome completo
-                <input type="text" name="nome" placeholder="Seu nome completo" required>
+                <input type="text" name="nome" placeholder="Seu nome completo" maxlength="100" required>
             </label>
 
             <label>
                 Idade
-                <input type="number" name="idade" placeholder="Sua idade" min="1" required>
+                <input type="number" name="idade" placeholder="Sua idade" min="18" max="120" required>
             </label>
 
             <label>
                 CPF
-                <input type="text" name="cpf" placeholder="000.000.000-00" required>
+                <input type="text" name="cpf" placeholder="000.000.000-00" maxlength="14"
+                       pattern="\d{3}\.?\d{3}\.?\d{3}-?\d{2}" title="Digite os 11 números do CPF" required>
             </label>
 
             <label>
                 E-mail
-                <input type="email" name="email" placeholder="Seu e-mail" required>
+                <input type="email" name="email" placeholder="Seu e-mail" maxlength="120" required>
             </label>
 
             <label>
                 Telefone
-                <input type="tel" name="telefone" placeholder="(00) 00000-0000" required>
+                <input type="tel" name="telefone" placeholder="(00) 00000-0000" maxlength="15" required>
             </label>
 
             <label>
-                Renda mensal
-                <input type="text" name="renda" placeholder="Ex.: R$ 2.000,00" required>
+                Renda mensal (R$)
+                <input type="number" name="renda" placeholder="Ex.: 2000" min="0" step="0.01" required>
             </label>
 
             <label class="campo-endereco">
                 Endereço completo
-                <input type="text" name="endereco" placeholder="Rua, número, bairro e cidade" required>
+                <input type="text" name="endereco" placeholder="Rua, número, bairro e cidade" maxlength="200" required>
             </label>
 
-            <label class="campo-animal">
-                Qual animal deseja adotar?
-                <input type="text" name="animal" placeholder="Digite o nome ou tipo de animal desejado" required>
-            </label>
+            <p class="criterios">
+                Para adotar é preciso ter <strong>18 anos ou mais</strong> e CPF válido.
+                Cada pessoa pode ter <strong>um pedido em análise</strong> por vez.
+            </p>
 
             <button type="submit" class="btn orange">
                 Enviar solicitação
             </button>
 
-            <p class="feedback"></p>
+            <p class="feedback" aria-live="polite"></p>
 
         </form>
     </section>
 
     <aside class="remember">
+        <form class="consulta-pedido" id="form-consulta">
+            <h2>🔎 Acompanhe seu pedido</h2>
+            <p>Já enviou uma solicitação? Digite seu CPF para ver a situação.</p>
+            <input name="cpf" placeholder="000.000.000-00" maxlength="14" required>
+            <button class="btn dark" type="submit">Consultar</button>
+            <div id="resultado-consulta" aria-live="polite"></div>
+        </form>
+
         <h2>🐾 Lembre-se: 🐾</h2>
 
         <p>A adoção é um compromisso para toda a vida.</p>
@@ -100,7 +116,14 @@
 </main>
 
 <footer class="footer">
-    <p>© 2026 Adota aí - Todos os direitos reservados.</p>
+    <a class="logo light" href="index.html">Adota <span>aí</span>♥️</a>
+    <p>Porque todo animal merece<br>um lar. ♥️</p>
+    <nav>
+        <a href="index.html">Início</a>
+        <a href="animais.html">Animais</a>
+        <a href="sobre.html">Sobre</a>
+        <a href="contato.html">Contato</a>
+    </nav>
 </footer>
 
 </body>

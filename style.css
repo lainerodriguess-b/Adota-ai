@@ -444,8 +444,9 @@ textarea {
     grid-template-columns: 1fr 1fr;
 }
 
-.adopt-form label:nth-child(4),
-.adopt-form label:nth-child(5),
+.adopt-form .campo-animal,
+.adopt-form .campo-endereco,
+.adopt-form .criterios,
 .adopt-form button,
 .adopt-form .feedback {
     grid-column: 1 / -1;
@@ -624,3 +625,124 @@ textarea {
     margin-top: 10px;
 }
 
+
+
+/* =====================================================================
+   Sprint 4: dados vindos do servidor
+   ===================================================================== */
+
+.animal-card .selo {
+    display: inline-block;
+    margin-left: 4px;
+    padding: 3px 8px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 900;
+}
+
+.selo.disponivel { background: #e1f0e7; color: #246343; }
+.selo.processo   { background: #fff1d6; color: #8a5a12; }
+.selo.adotado    { background: #ece7f6; color: #5a3f8a; }
+
+.foto-vazia {
+    height: 145px;
+    display: grid;
+    place-items: center;
+    font-size: 56px;
+    background: #e9eadb;
+}
+
+.lista-vacinas {
+    margin: 4px 0 8px;
+    padding-left: 4px;
+    list-style: none;
+    font-size: 12px;
+}
+
+.lista-vacinas li { margin: 3px 0; }
+
+.sem-vacina,
+.aviso-indisponivel {
+    font-style: italic;
+    color: #5f6f68;
+}
+
+.feedback {
+    font-size: 13px;
+    font-weight: 800;
+    margin: 0;
+}
+
+.feedback.sucesso { color: #246343; }
+.feedback.erro    { color: #a33f2d; }
+
+.erro-carregar {
+    grid-column: 1 / -1;
+    padding: 14px;
+    border-radius: 10px;
+    background: #f8e4df;
+    color: #a33f2d;
+    font-weight: 800;
+}
+
+.criterios {
+    font-size: 12px;
+    margin: 0;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #fff4df;
+    color: #735624;
+}
+
+.adopt-form button:disabled { opacity: .6; cursor: wait; }
+
+/* Acompanhar pedido (Quero adotar) */
+
+.consulta-pedido {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-bottom: 22px;
+    margin-bottom: 10px;
+    border-bottom: 1px dashed #c9c6b3;
+}
+
+.consulta-pedido h2 { margin: 0; }
+.consulta-pedido p { margin: 0 !important; }
+
+.consulta-pedido input {
+    border: 1px solid #d9d4c8;
+    border-radius: 8px;
+    padding: 11px;
+    background: #fffdf8;
+    font: 13px Nunito;
+}
+
+.consulta-pedido .pedido {
+    background: #fffdf8;
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-top: 8px;
+    font-size: 13px;
+}
+
+/* Página de login da ONG */
+
+.login-wrap {
+    flex: 1;
+    display: grid;
+    place-items: center;
+    padding: 40px 16px;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 380px;
+}
+
+.login-card h1 {
+    margin: 0;
+    font-size: 26px;
+}
+
+.login-card .btn { width: 100%; }

@@ -6,7 +6,7 @@
     <title>Adota aí | Contato</title>
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
-    <script src="js/script.js" defer></script>
+    <script src="script.js" defer></script>
 </head>
 <body>
 
@@ -44,26 +44,26 @@
         <strong>◎　f　◉</strong>
     </section>
 
-    <form class="form-card" data-demo-form>
+    <form class="form-card" id="form-contato">
 
         <label>
             Nome
-            <input required placeholder="Seu nome">
+            <input name="nome" required maxlength="100" placeholder="Seu nome">
         </label>
 
         <label>
             E-mail
-            <input type="email" required placeholder="Seu e-mail">
+            <input name="email" type="email" required maxlength="120" placeholder="Seu e-mail">
         </label>
 
         <label>
             Mensagem
-            <textarea required placeholder="Escreva sua mensagem..."></textarea>
+            <textarea name="mensagem" required maxlength="1000" placeholder="Escreva sua mensagem..."></textarea>
         </label>
 
-        <button class="btn orange">Enviar</button>
+        <button class="btn orange" type="submit">Enviar</button>
 
-        <p class="feedback"></p>
+        <p class="feedback" aria-live="polite"></p>
 
     </form>
 
