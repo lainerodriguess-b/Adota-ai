@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adota aí | Login da ONG</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+<header class="topbar">
+    <a class="logo" href="index.html">Adota <span>aí</span>♥️</a>
+
+    <nav class="nav">
+        <a href="index.html">Início</a>
+        <a href="animais.html">Animais</a>
+        <a href="sobre.html">Sobre</a>
+        <a href="contato.html">Contato</a>
+    </nav>
+
+    <a class="btn dark" href="quero-adotar.html">🐾 Quero adotar</a>
+</header>
+
+<main class="login-wrap">
+    <form class="form-card login-card" id="form-login">
+        <small>ACESSO RESTRITO</small>
+        <h1>Área da ONG</h1>
+        <p>Entre com o usuário da ONG para gerenciar animais, adotantes e adoções.</p>
+
+        <label>
+            Usuário
+            <input name="usuario" required autocomplete="username" placeholder="Ex.: ong">
+        </label>
+
+        <label>
+            Senha
+            <input name="senha" type="password" required autocomplete="current-password" placeholder="Sua senha">
+        </label>
+
+        <button class="btn orange" type="submit">Entrar</button>
+
+        <p class="feedback" aria-live="polite"></p>
+    </form>
+</main>
+
+<footer class="footer">
+    <a class="logo light" href="index.html">Adota <span>aí</span>♥️</a>
+    <p>Porque todo animal merece<br>um lar. ♥️</p>
+    <nav>
+        <a href="index.html">Início</a>
+        <a href="animais.html">Animais</a>
+        <a href="sobre.html">Sobre</a>
+        <a href="contato.html">Contato</a>
+    </nav>
+</footer>
+
+<script>
+    // Envia usuário e senha; se der certo, o servidor grava o cookie da sessão.
+    document.getElementById("form-login").addEventListener("submit", async evento => {
+        evento.preventDefault();
+        const aviso = evento.target.querySelector(".feedback");
+        try {
+            await api("login", "POST", new FormData(evento.target));
+            location.href = "ONG.html";
+        } catch (erro) {
+            aviso.className = "feedback erro";
+            aviso.textContent = erro.message;
+        }
+    });
+</script>
+</body>
+</html>
