@@ -4,10 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Adota aí | Quero adotar</title>
+
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
-    <script src="js/script.js" defer></script>
+    <script src="script.js" defer></script>
 </head>
+
 <body>
 
 <header class="topbar">
@@ -20,7 +22,7 @@
         <a href="contato.html">Contato</a>
     </nav>
 
-    <a class="btn dark" href="quero-adotar.html">🐾 Quero adotar</a>
+    <a class="btn dark" href="ONG.html">🐾 Acessar ONG</a>
 </header>
 
 <main class="adopt-wrap">
@@ -30,55 +32,83 @@
 
         <h1>Quero adotar</h1>
 
-        <p>
-            Preencha o formulário abaixo para iniciar
-            o processo de adoção. Nossa equipe entrará em contato!
-        </p>
+        <p>Preencha o formulário abaixo para iniciar o processo de adoção. Nossa equipe entrará em contato!</p>
 
-        <form class="adopt-form" data-demo-form>
+        <form class="adopt-form" id="form-adocao">
+
+            <label class="campo-animal">
+                Qual animal deseja adotar?
+                <select name="animal" id="animal-desejado" required>
+                    <option value="">Carregando animais...</option>
+                </select>
+            </label>
 
             <label>
                 Nome completo
-                <input required placeholder="Seu nome">
+                <input type="text" name="nome" placeholder="Seu nome completo" maxlength="100" required>
+            </label>
+
+            <label>
+                Idade
+                <input type="number" name="idade" placeholder="Sua idade" min="18" max="120" required>
+            </label>
+
+            <label>
+                CPF
+                <input type="text" name="cpf" placeholder="000.000.000-00" maxlength="14"
+                       pattern="\d{3}\.?\d{3}\.?\d{3}-?\d{2}" title="Digite os 11 números do CPF" required>
             </label>
 
             <label>
                 E-mail
-                <input type="email" required placeholder="Seu e-mail">
+                <input type="email" name="email" placeholder="Seu e-mail" maxlength="120" required>
             </label>
 
             <label>
                 Telefone
-                <input type="tel" placeholder="(00) 00000-0000">
+                <input type="tel" name="telefone" placeholder="(00) 00000-0000" maxlength="15" required>
             </label>
 
             <label>
-                Qual animal tem interesse?
-                <select required>
-                    <option value="">Selecione</option>
-                    <option>Cachorro</option>
-                    <option>Gato</option>
-                    <option>Qualquer um</option>
-                </select>
+                Renda mensal (R$)
+                <input type="number" name="renda" placeholder="Ex.: 2000" min="0" step="0.01" required>
             </label>
 
-            <button class="btn orange">Enviar solicitação</button>
+            <label class="campo-endereco">
+                Endereço completo
+                <input type="text" name="endereco" placeholder="Rua, número, bairro e cidade" maxlength="200" required>
+            </label>
 
-            <p class="feedback"></p>
+            <p class="criterios">
+                Para adotar é preciso ter <strong>18 anos ou mais</strong> e CPF válido.
+                Cada pessoa pode ter <strong>um pedido em análise</strong> por vez.
+            </p>
+
+            <button type="submit" class="btn orange">
+                Enviar solicitação
+            </button>
+
+            <p class="feedback" aria-live="polite"></p>
 
         </form>
-        <a href="ONG.html"><button class="btn blue" >Acessar sistema da ONG</button></a>
-        
     </section>
 
     <aside class="remember">
+        <form class="consulta-pedido" id="form-consulta">
+            <h2>🔎 Acompanhe seu pedido</h2>
+            <p>Já enviou uma solicitação? Digite seu CPF para ver a situação.</p>
+            <input name="cpf" placeholder="000.000.000-00" maxlength="14" required>
+            <button class="btn dark" type="submit">Consultar</button>
+            <div id="resultado-consulta" aria-live="polite"></div>
+        </form>
+
         <h2>🐾 Lembre-se: 🐾</h2>
 
-        <p> A adoção é um compromisso para toda a vida.</p>
+        <p>A adoção é um compromisso para toda a vida.</p>
 
-        <p> Você receberá orientações e acompanhamento da nossa equipe.</p>
+        <p>Você receberá orientações e acompanhamento da nossa equipe.</p>
 
-        <p> O animal será entregue vacinado, vermifugado e castrado (quando possível).</p>
+        <p>O animal será entregue vacinado, vermifugado e castrado (quando possível).</p>
 
         <h3>Juntos podemos<br>fazer a diferença!</h3>
     </aside>
@@ -98,3 +128,4 @@
 
 </body>
 </html>
+
